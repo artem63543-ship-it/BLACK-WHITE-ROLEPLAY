@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK WHITE ROLEPLAY</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#101b30, #05080f);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header { padding: 70px 15px 35px; }
+h1 { font-size: 34px; letter-spacing: 3px; }
+p { color: #b9c9df; }
+.servers {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 15px;
+}
+.server {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+  padding: 20px;
+  border: 1px solid #7188a9;
+  border-radius: 12px;
+  background: #1b2b45;
+  color: white;
+  font-size: 20px;
+}
+.server:active { background: #345780; }
+footer { color: #8998ad; padding: 30px; }
+</style>
+</head>
+<body>
+<header>
+<h1>BLACK WHITE</h1>
+<p>ROLEPLAY</p>
+<p>Твоя история начинается здесь</p>
+</header>
+<div class="servers">
+<h2>ВЫБЕРИ СЕРВЕР</h2>
+<button class="server" onclick="choose(1)">Сервер 01</button>
+<button class="server" onclick="choose(2)">Сервер 02</button>
+<button class="server" onclick="choose(3)">Сервер 03</button>
+</div>
+<footer>BLACK WHITE ROLEPLAY © 2026</footer>
+<script>
+function choose(number) {
+  alert("Ты выбрал сервер 0" + number);
+}
+</script>
+</body>
+</html>
+
