@@ -2,59 +2,112 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BLACK WHITE ROLEPLAY</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(#101b30, #05080f);
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;font-family:Arial,sans-serif;
+ min-height:100vh;
+ background:linear-gradient(150deg,#071525,#183653,#07101c);
 }
-header { padding: 70px 15px 35px; }
-h1 { font-size: 34px; letter-spacing: 3px; }
-p { color: #b9c9df; }
-.servers {
-  max-width: 400px;
-  margin: 30px auto;
-  padding: 15px;
+.snow{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(white 2px,transparent 3px);
+ background-size:55px 65px;
+ animation:fall 10s linear infinite;opacity:.5;
 }
-.server {
-  display: block;
-  width: 100%;
-  margin: 15px 0;
-  padding: 20px;
-  border: 1px solid #7188a9;
-  border-radius: 12px;
-  background: #1b2b45;
-  color: white;
-  font-size: 20px;
-}
-.server:active { background: #345780; }
-footer { color: #8998ad; padding: 30px; }
+@keyframes fall{to{background-position:0 300px}}
+header,main,footer{position:relative}
+header{text-align:center;padding:45px 12px 20px}
+.logo{font-size:clamp(35px,9vw,55px);font-weight:900;letter-spacing:4px;text-shadow:0 0 25px #78cfff}
+.logo span{color:#8edcff}
+.subtitle{letter-spacing:7px;color:#b1d5ef}
+.line{width:100px;height:3px;background:#80cfff;margin:20px auto}
+main{width:min(92%,460px);margin:auto}
+.panel{background:#0b1c2bee;border:1px solid #477ba0;border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0008}
+h2{text-align:center;font-size:21px}
+p{text-align:center;color:#b1c7d9;line-height:1.6;font-size:14px}
+.server{display:flex;justify-content:space-between;width:100%;padding:17px;margin:12px 0;color:white;background:#19334c;border:1px solid #456b89;border-radius:11px;font-size:15px}
+.selected{background:#285477;border:2px solid #8bd9ff}
+.status{color:#8be4b0;font-size:12px}
+.action{width:100%;padding:16px;margin-top:12px;border:0;border-radius:10px;background:linear-gradient(100deg,#67b8e9,#b2e8ff);color:#071827;font-weight:bold;font-size:15px}
+.secondary{background:#263e56;color:white;border:1px solid #6084a3}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #557b99;border-radius:9px;background:#081827;color:white;font-size:15px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal-box{background:#12283e;border:1px solid #79bce8;border-radius:16px;padding:23px;width:min(100%,400px)}
+.close{float:right;background:none;color:white;border:0;font-size:26px}
+#character{display:none}
+footer{text-align:center;color:#9bb2c6;padding:30px 12px;font-size:12px}
 </style>
 </head>
 <body>
+<div class="snow"></div>
 <header>
-<h1>BLACK WHITE</h1>
-<p>ROLEPLAY</p>
-<p>Твоя история начинается здесь</p>
+ <div class="logo">BLACK <span>WHITE</span></div>
+ <div class="subtitle">ROLEPLAY</div>
+ <div class="line"></div>
+ <p>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</p>
 </header>
-<div class="servers">
-<h2>ВЫБЕРИ СЕРВЕР</h2>
-<button class="server" onclick="choose(1)">Сервер 01</button>
-<button class="server" onclick="choose(2)">Сервер 02</button>
-<button class="server" onclick="choose(3)">Сервер 03</button>
+<main>
+<section class="panel" id="home">
+ <h2>ВЫБЕРИ СВОЙ СЕРВЕР</h2>
+ <p>Добро пожаловать в BLACK WHITE ROLEPLAY!</p>
+ <button class="server selected" onclick="choose(1,this)">01 | FIRST SERVER <span class="status">ВЫБРАН</span></button>
+ <button class="server" onclick="choose(2,this)">02 | SECOND SERVER <span class="status">ДОСТУПЕН</span></button>
+ <button class="server" onclick="choose(3,this)">03 | THIRD SERVER <span class="status">ДОСТУПЕН</span></button>
+ <button class="action" onclick="openModal('login')">ВОЙТИ В АККАУНТ</button>
+ <button class="action secondary" onclick="openModal('register')">РЕГИСТРАЦИЯ</button>
+</section>
+<section class="panel" id="character">
+ <h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
+ <p>Придумай имя своего персонажа.</p>
+ <input id="nickname" placeholder="Имя и фамилия">
+ <button class="action" onclick="createCharacter()">ПРОДОЛЖИТЬ</button>
+ <p id="characterInfo"></p>
+</section>
+</main>
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2 id="modalTitle">АВТОРИЗАЦИЯ</h2>
+  <p id="modalInfo">Введите данные аккаунта.</p>
+  <input id="username" placeholder="Логин">
+  <input id="password" type="password" placeholder="Пароль">
+  <button class="action" onclick="submitAccount()">ПРОДОЛЖИТЬ</button>
+  <p id="notice"></p>
+ </div>
 </div>
-<footer>BLACK WHITE ROLEPLAY © 2026</footer>
+<footer>BLACK WHITE ROLEPLAY © 2026<br>WINTER EDITION</footer>
 <script>
-function choose(number) {
-  alert("Ты выбрал сервер 0" + number);
+let selectedServer=1,mode="login";
+function choose(n,el){
+ selectedServer=n;
+ document.querySelectorAll(".server").forEach(b=>b.classList.remove("selected"));
+ el.classList.add("selected");
+}
+function openModal(m){
+ mode=m;
+ document.getElementById("modal").style.display="flex";
+ document.getElementById("modalTitle").textContent=m==="login"?"АВТОРИЗАЦИЯ":"РЕГИСТРАЦИЯ";
+ document.getElementById("modalInfo").textContent=m==="login"?"Введи данные аккаунта.":"Создай логин и пароль.";
+ document.getElementById("notice").textContent="";
+}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function submitAccount(){
+ let u=document.getElementById("username").value.trim();
+ let p=document.getElementById("password").value;
+ if(u.length<3||p.length<6){alert("Логин от 3 символов, пароль от 6.");return}
+ alert("Демонстрационный интерфейс. Настоящие аккаунты подключим через сервер.");
+ closeModal();
+ document.getElementById("home").style.display="none";
+ document.getElementById("character").style.display="block";
+}
+function createCharacter(){
+ let n=document.getElementById("nickname").value.trim();
+ if(n.length<3){alert("Введи имя персонажа.");return}
+ document.getElementById("characterInfo").textContent="Персонаж "+n+" подготовлен для сервера "+selectedServer+". Игровой сервер ещё не подключён.";
 }
 </script>
 </body>
 </html>
-
