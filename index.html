@@ -52,13 +52,40 @@ footer{text-align:center;color:#9bb2c6;padding:30px 12px;font-size:12px}
 </header>
 <main>
 <section class="panel" id="home">
- <h2>ВЫБЕРИ СВОЙ СЕРВЕР</h2>
- <p>Добро пожаловать в BLACK WHITE ROLEPLAY!</p>
- <button class="server selected" onclick="choose(1,this)">01 | FIRST SERVER <span class="status">ВЫБРАН</span></button>
- <button class="server" onclick="choose(2,this)">02 | SECOND SERVER <span class="status">ДОСТУПЕН</span></button>
- <button class="server" onclick="choose(3,this)">03 | THIRD SERVER <span class="status">ДОСТУПЕН</span></button>
- <button class="action" onclick="openModal('login')">ВОЙТИ В АККАУНТ</button>
- <button class="action secondary" onclick="openModal('register')">РЕГИСТРАЦИЯ</button>
+ <h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
+
+<p>Создай своего персонажа BLACK WHITE ROLEPLAY</p>
+
+<h3>ИМЯ И ФАМИЛИЯ</h3>
+<input id="nickname" placeholder="Имя и фамилия">
+
+<h3>ПОЛ ПЕРСОНАЖА</h3>
+<select id="gender">
+  <option value="Мужской">Мужской</option>
+  <option value="Женский">Женский</option>
+</select>
+
+<h3>ВНЕШНОСТЬ</h3>
+<select id="appearance">
+  <option value="Обычная">Обычная</option>
+  <option value="Спортивная">Спортивная</option>
+  <option value="Деловая">Деловая</option>
+  <option value="Уличный стиль">Уличный стиль</option>
+</select>
+
+<h3>ОДЕЖДА</h3>
+<select id="clothing">
+  <option value="Повседневная">Повседневная</option>
+  <option value="Классическая">Классическая</option>
+  <option value="Спортивная">Спортивная</option>
+  <option value="Премиальная">Премиальная</option>
+</select>
+
+<button class="action" onclick="createCharacter()">
+  СОЗДАТЬ ПЕРСОНАЖА
+</button>
+
+<p id="characterInfo"></p>```
 </section>
 <section class="panel" id="character">
  <h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
