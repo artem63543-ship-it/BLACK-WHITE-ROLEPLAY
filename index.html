@@ -109,6 +109,10 @@ function createCharacter(){
  if(n.length<3){alert("Введи имя персонажа.");return}
  document.getElementById("characterInfo").textContent="Персонаж "+n+" подготовлен для сервера "+selectedServer+". Игровой сервер ещё не подключён.";
 }
+function enterGame(){
+  document.getElementById("home").style.display="none";
+  document.getElementById("character").style.display="block";
+}
 </script>
 </body>
 </html>
