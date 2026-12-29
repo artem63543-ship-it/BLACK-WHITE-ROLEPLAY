@@ -1,141 +1,377 @@
-<main>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BLACK WHITE ROLEPLAY</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;color:white;font-family:Arial,sans-serif;
+ margin:0;
+ color:white;
+ font-family:Arial,sans-serif;
  min-height:100vh;
  background:linear-gradient(150deg,#071525,#183653,#07101c);
 }
+
 .snow{
- position:fixed;inset:0;pointer-events:none;
+ position:fixed;
+ inset:0;
+ pointer-events:none;
  background-image:radial-gradient(white 2px,transparent 3px);
  background-size:55px 65px;
- animation:fall 10s linear infinite;opacity:.5;
+ animation:fall 10s linear infinite;
+ opacity:.5;
 }
-@keyframes fall{to{background-position:0 300px}}
+
+@keyframes fall{
+ to{background-position:0 300px}
+}
+
 header,main,footer{position:relative}
-header{text-align:center;padding:45px 12px 20px}
-.logo{font-size:clamp(35px,9vw,55px);font-weight:900;letter-spacing:4px;text-shadow:0 0 25px #78cfff}
+
+header{
+ text-align:center;
+ padding:45px 12px 20px;
+}
+
+.logo{
+ font-size:clamp(35px,9vw,55px);
+ font-weight:900;
+ letter-spacing:4px;
+ text-shadow:0 0 25px #78cfff;
+}
+
 .logo span{color:#8edcff}
-.subtitle{letter-spacing:7px;color:#b1d5ef}
-.line{width:100px;height:3px;background:#80cfff;margin:20px auto}
-main{width:min(92%,460px);margin:auto}
-.panel{background:#0b1c2bee;border:1px solid #477ba0;border-radius:17px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0008}
+
+.subtitle{
+ letter-spacing:7px;
+ color:#b1d5ef;
+}
+
+.line{
+ width:100px;
+ height:3px;
+ background:#80cfff;
+ margin:20px auto;
+}
+
+main{
+ width:min(92%,460px);
+ margin:auto;
+}
+
+.panel{
+ background:#0b1c2bee;
+ border:1px solid #477ba0;
+ border-radius:17px;
+ padding:22px;
+ margin:18px 0;
+ box-shadow:0 12px 35px #0008;
+}
+
 h2{text-align:center;font-size:21px}
-p{text-align:center;color:#b1c7d9;line-height:1.6;font-size:14px}
-.server{display:flex;justify-content:space-between;width:100%;padding:17px;margin:12px 0;color:white;background:#19334c;border:1px solid #456b89;border-radius:11px;font-size:15px}
-.selected{background:#285477;border:2px solid #8bd9ff}
-.status{color:#8be4b0;font-size:12px}
-.action{width:100%;padding:16px;margin-top:12px;border:0;border-radius:10px;background:linear-gradient(100deg,#67b8e9,#b2e8ff);color:#071827;font-weight:bold;font-size:15px}
-.secondary{background:#263e56;color:white;border:1px solid #6084a3}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #557b99;border-radius:9px;background:#081827;color:white;font-size:15px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:5;align-items:center;justify-content:center;padding:18px}
-.modal-box{background:#12283e;border:1px solid #79bce8;border-radius:16px;padding:23px;width:min(100%,400px)}
-.close{float:right;background:none;color:white;border:0;font-size:26px}
+
+h3{
+ font-size:14px;
+ margin-top:20px;
+ color:#bce5ff;
+}
+
+p{
+ text-align:center;
+ color:#b1c7d9;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.server{
+ display:flex;
+ justify-content:space-between;
+ width:100%;
+ padding:17px;
+ margin:12px 0;
+ color:white;
+ background:#19334c;
+ border:1px solid #456b89;
+ border-radius:11px;
+ font-size:15px;
+}
+
+.selected{
+ background:#285477;
+ border:2px solid #8bd9ff;
+}
+
+.action{
+ width:100%;
+ padding:16px;
+ margin-top:12px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(100deg,#67b8e9,#b2e8ff);
+ color:#071827;
+ font-weight:bold;
+ font-size:15px;
+}
+
+.secondary{
+ background:#263e56;
+ color:white;
+ border:1px solid #6084a3;
+}
+
+input,select{
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ border:1px solid #557b99;
+ border-radius:9px;
+ background:#081827;
+ color:white;
+ font-size:15px;
+}
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000d;
+ z-index:5;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+
+.modal-box{
+ background:#12283e;
+ border:1px solid #79bce8;
+ border-radius:16px;
+ padding:23px;
+ width:min(100%,400px);
+}
+
+.close{
+ float:right;
+ background:none;
+ color:white;
+ border:0;
+ font-size:26px;
+}
+
 #character{display:none}
-footer{text-align:center;color:#9bb2c6;padding:30px 12px;font-size:12px}
+
+footer{
+ text-align:center;
+ color:#9bb2c6;
+ padding:30px 12px;
+ font-size:12px;
+}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
+
 <div class="snow"></div>
+
 <header>
  <div class="logo">BLACK <span>WHITE</span></div>
  <div class="subtitle">ROLEPLAY</div>
  <div class="line"></div>
  <p>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</p>
 </header>
+
 <main>
-<section class="panel" id="character">
-<h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
-<p>Придумай имя своего персонажа.</p>
-<input id="nickname" placeholder="Имя и фамилия">
-<button class="action" onclick="createCharacter()">ПРОДОЛЖИТЬ</button>
-<p id="characterInfo"></p>
+
+<section class="panel" id="home">
+
+<h2>ВЫБЕРИ СВОЙ СЕРВЕР</h2>
+<p>Добро пожаловать в BLACK WHITE ROLEPLAY!</p>
+
+<button class="server selected" onclick="choose(1,this)">
+01 | FIRST SERVER
+</button>
+
+<button class="server" onclick="choose(2,this)">
+02 | SECOND SERVER
+</button>
+
+<button class="server" onclick="choose(3,this)">
+03 | THIRD SERVER
+</button>
+
+<button class="action" onclick="openModal('login')">
+ВОЙТИ В АККАУНТ
+</button>
+
+<button class="action secondary" onclick="openModal('register')">
+РЕГИСТРАЦИЯ
+</button>
+
 </section>
+
+<section class="panel" id="character">
+
+<h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
+
+<p>Создай своего персонажа BLACK WHITE ROLEPLAY</p>
+
+<h3>ИМЯ И ФАМИЛИЯ</h3>
+<input id="nickname" placeholder="Имя и фамилия">
+
+<h3>ПОЛ ПЕРСОНАЖА</h3>
+<select id="gender">
+<option value="Мужской">Мужской</option>
+<option value="Женский">Женский</option>
+</select>
 
 <h3>ВНЕШНОСТЬ</h3>
 <select id="appearance">
-  <option value="Обычная">Обычная</option>
-  <option value="Спортивная">Спортивная</option>
-  <option value="Деловая">Деловая</option>
-  <option value="Уличный стиль">Уличный стиль</option>
+<option value="Обычная">Обычная</option>
+<option value="Спортивная">Спортивная</option>
+<option value="Деловая">Деловая</option>
+<option value="Уличный стиль">Уличный стиль</option>
 </select>
 
 <h3>ОДЕЖДА</h3>
 <select id="clothing">
-  <option value="Повседневная">Повседневная</option>
-  <option value="Классическая">Классическая</option>
-  <option value="Спортивная">Спортивная</option>
-  <option value="Премиальная">Премиальная</option>
+<option value="Повседневная">Повседневная</option>
+<option value="Классическая">Классическая</option>
+<option value="Спортивная">Спортивная</option>
+<option value="Премиальная">Премиальная</option>
 </select>
 
 <button class="action" onclick="createCharacter()">
-  СОЗДАТЬ ПЕРСОНАЖА
+СОЗДАТЬ ПЕРСОНАЖА
 </button>
 
 <p id="characterInfo"></p>
+
 </section>
-<section class="panel" id="character">
- <h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
- <p>Придумай имя своего персонажа.</p>
- <input id="nickname" placeholder="Имя и фамилия">
- <button class="action" onclick="createCharacter()">ПРОДОЛЖИТЬ</button>
- <p id="characterInfo"></p>
-</section>
+
 </main>
+
 <div class="modal" id="modal">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">×</button>
-  <h2 id="modalTitle">АВТОРИЗАЦИЯ</h2>
-  <p id="modalInfo">Введите данные аккаунта.</p>
-  <input id="username" placeholder="Логин">
-  <input id="password" type="password" placeholder="Пароль">
-  <button class="action" onclick="submitAccount()">ПРОДОЛЖИТЬ</button>
-  <p id="notice"></p>
- </div>
+
+<div class="modal-box">
+
+<button class="close" onclick="closeModal()">×</button>
+
+<h2 id="modalTitle">АВТОРИЗАЦИЯ</h2>
+
+<p id="modalInfo">Введите данные аккаунта.</p>
+
+<input id="username" placeholder="Логин">
+
+<input id="password" type="password" placeholder="Пароль">
+
+<button class="action" onclick="submitAccount()">
+ПРОДОЛЖИТЬ
+</button>
+
+<p id="notice"></p>
+
 </div>
-<footer>BLACK WHITE ROLEPLAY © 2026<br>WINTER EDITION</footer>
+</div>
+
+<footer>
+BLACK WHITE ROLEPLAY © 2026<br>
+WINTER EDITION
+</footer>
+
 <script>
-let selectedServer=1,mode="login";
+
+let selectedServer=1;
+let mode="login";
+
 function choose(n,el){
+
  selectedServer=n;
- document.querySelectorAll(".server").forEach(b=>b.classList.remove("selected"));
+
+ document.querySelectorAll(".server").forEach(b=>{
+  b.classList.remove("selected");
+ });
+
  el.classList.add("selected");
 }
+
 function openModal(m){
+
  mode=m;
+
  document.getElementById("modal").style.display="flex";
- document.getElementById("modalTitle").textContent=m==="login"?"АВТОРИЗАЦИЯ":"РЕГИСТРАЦИЯ";
- document.getElementById("modalInfo").textContent=m==="login"?"Введи данные аккаунта.":"Создай логин и пароль.";
+
+ document.getElementById("modalTitle").textContent=
+ m==="login"?"АВТОРИЗАЦИЯ":"РЕГИСТРАЦИЯ";
+
+ document.getElementById("modalInfo").textContent=
+ m==="login"?"Введи данные аккаунта.":"Создай логин и пароль.";
+
  document.getElementById("notice").textContent="";
 }
-function closeModal(){document.getElementById("modal").style.display="none"}
+
+function closeModal(){
+
+ document.getElementById("modal").style.display="none";
+}
+
 function submitAccount(){
+
  let u=document.getElementById("username").value.trim();
  let p=document.getElementById("password").value;
- if(u.length<3||p.length<6){alert("Логин от 3 символов, пароль от 6.");return}
- alert("Демонстрационный интерфейс. Настоящие аккаунты подключим через сервер.");
+
+ if(u.length<3||p.length<6){
+  alert("Логин от 3 символов, пароль от 6.");
+  return;
+ }
+
+ alert("Это демонстрационный вход. Настоящая авторизация пока не подключена.");
+
  closeModal();
+
  document.getElementById("home").style.display="none";
  document.getElementById("character").style.display="block";
 }
-function createCharacter(){
- let n=document.getElementById("nickname").value.trim();
- if(n.length<3){alert("Введи имя персонажа.");return}
- document.getElementById("characterInfo").textContent="Персонаж "+n+" подготовлен для сервера "+selectedServer+". Игровой сервер ещё не подключён.";
-}
-function enterGame(){
-  document.getElementById("home").style.display="none";
 
-document.getElementById("character").style.display="block";
-} 
+function createCharacter(){
+
+ let n=document.getElementById("nickname").value.trim();
+
+ let gender=document.getElementById("gender").value;
+
+ let appearance=document.getElementById("appearance").value;
+
+ let clothing=document.getElementById("clothing").value;
+
+ if(n.length<3){
+  alert("Введи имя персонажа.");
+  return;
+ }
+
+ let character={
+  name:n,
+  gender:gender,
+  appearance:appearance,
+  clothing:clothing,
+  server:selectedServer
+ };
+
+ localStorage.setItem(
+  "bw_character",
+  JSON.stringify(character)
+ );
+
+ document.getElementById("characterInfo").textContent=
+ "Персонаж "+n+
+ " создан! Пол: "+gender+
+ ". Внешность: "+appearance+
+ ". Одежда: "+clothing+
+ ". Сервер: "+selectedServer+".";
+}
+
 </script>
+
 </body>
 </html>
