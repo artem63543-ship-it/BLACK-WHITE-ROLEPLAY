@@ -52,18 +52,12 @@ footer{text-align:center;color:#9bb2c6;padding:30px 12px;font-size:12px}
 </header>
 <main>
 <section class="panel" id="character">
- <h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
-
-<p>Создай своего персонажа BLACK WHITE ROLEPLAY</p>
-
-<h3>ИМЯ И ФАМИЛИЯ</h3>
+<h2>СОЗДАНИЕ ПЕРСОНАЖА</h2>
+<p>Придумай имя своего персонажа.</p>
 <input id="nickname" placeholder="Имя и фамилия">
-
-<h3>ПОЛ ПЕРСОНАЖА</h3>
-<select id="gender">
-  <option value="Мужской">Мужской</option>
-  <option value="Женский">Женский</option>
-</select>
+<button class="action" onclick="createCharacter()">ПРОДОЛЖИТЬ</button>
+<p id="characterInfo"></p>
+</section>
 
 <h3>ВНЕШНОСТЬ</h3>
 <select id="appearance">
